@@ -10,7 +10,7 @@ buildNpmPackage {
   version = "0.1.0";
 
   src = ../extensions;
-  npmDepsHash = "sha256-hPHrvlZm5hNBDcWcxYgoO+D7PUWrVVA/YK/QZS+KbFI=";
+  npmDepsHash = "sha256-VOTMwJs1MUPzlQWp3yTrgiLvzK92zoX2627oYEdgYRQ=";
   npmDepsFetcherVersion = 2;
   nativeBuildInputs = [ git ];
 
