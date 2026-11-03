@@ -1,24 +1,18 @@
-# Local continuation-cache patch
+# Upstream continuation caching
 
-`continuation-cache.patch` is applied to the pinned `pi-codex-goal` source by
-`../codex-goal.nix`. No upstream fork or additional runtime extension is needed.
+The `pi-codex-goal` 0.7.7 pin in `../codex-goal.nix` includes upstream fix
+`e8341cd` (#109), which supersedes the former local
+`continuation-cache.patch`. No local patch is applied.
 
-Repeated active-goal continuations used to replace older reminders with
-superseded bookkeeping text in provider context. That changed a previously sent
-request prefix whenever another continuation was appended, defeating prefix-based
-prompt caching. The patch leaves those active reminders and their usage snapshots
-unchanged. Ordinary history pruning remains the host's compaction responsibility.
+Upstream now leaves sent Goal history unchanged, including across goal status
+changes. Fresh stale custom follow-ups are cancelled once at delivery using
+per-delivery metadata rather than rewriting provider request history. Repeated
+Goal controls are filtered only from compaction input copies, preserving user
+messages and substantive work.
 
-The scope is deliberately narrow: stale-goal rewriting and pending-work guards
-are retained for paused, completed, cleared, and replaced goals. Such transitions
-and host compaction can still change provider context; this is not a guarantee of
-cache hits for every request. Keeping old active reminders also costs a little
-more context until compaction.
-
-The patch updates the existing rewrite assertions and adds regression tests for
-serialized input prefixes, usage reads/accounting, and pause/resume. The package
-build runs typecheck and the complete upstream suite, including existing stale-work
-and compaction coverage.
+The package build runs typecheck and the complete upstream suite, including
+provider-context immutability, stale-delivery guards, native lifecycle, and
+compaction coverage. The supported upstream Pi floor is now 1.5.0.
 
 Verify with:
 
@@ -27,6 +21,5 @@ nix build path:.#pi-codex-goal --no-link -L
 git diff --check
 ```
 
-When updating the upstream pin, review whether this fix is still needed, rebase
-or remove the patch, and rerun the suite. Do not silently drop the stale-work
-safeguards to preserve caching.
+When updating the pin, retain the upstream cache and stale-work regression
+coverage; do not reintroduce provider-context rewriting to prune Goal history.

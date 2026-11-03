@@ -6,20 +6,17 @@
 
 buildNpmPackage rec {
   pname = "pi-package-codex-goal";
-  version = "0.6.1";
+  version = "0.7.7";
 
   src = fetchFromGitHub {
     owner = "fitchmultz";
     repo = "pi-codex-goal";
-    rev = "ffea8e68fb831c6b218f300a1c6818b09f2e168f";
-    hash = "sha256-q5AdREXLclY+kNzyVSTI7MknfPva8Bsc0oiDwS9csqQ=";
+    rev = "bb237d97d549c03308871a53ed47691dfdf408b2";
+    hash = "sha256-Bi1FNjc+gkwSRiXeqyuCI7SxpwTrYP/v38V6/aVA+hY=";
   };
 
-  # Keep active continuation history append-only; retain upstream stale-work guards.
-  # The patch includes regression tests run by the upstream test suite below.
-  patches = [ ./codex-goal/continuation-cache.patch ];
-
-  npmDepsHash = "sha256-BLsTsVgzRa98aaYIWkuq3wuW11sGfOcj3yKlmCfRdIU=";
+  # Upstream preserves sent Goal history and cancels stale work at delivery.
+  npmDepsHash = "sha256-ST/BfxozR0ougftkhDwDpAQBJvodbtr4S0noXRX6X0Q=";
   npmDepsFetcherVersion = 2;
 
   buildPhase = ''

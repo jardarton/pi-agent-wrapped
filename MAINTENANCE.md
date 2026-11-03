@@ -72,6 +72,37 @@ nix build .#p .#pi-dynamic-workflows
 
 The upstream lockfile currently omits integrity fields for three nested `@earendil-works/*` packages. Keep or refresh the `postPatch` integrity substitutions as needed.
 
+### Codex goal Pi package
+
+`packages/pi-packages/codex-goal.nix` builds `pi-codex-goal` as a Nix Pi resource
+package:
+
+- repo: <https://github.com/fitchmultz/pi-codex-goal>
+- extension used: `src/index.ts`
+- flake package: `.#pi-codex-goal`
+- wrapper option: `pi.goal.enable` (disabled by default)
+- upstream Pi support floor: 1.5.0
+
+Update the version, revision, and source hash from upstream:
+
+```bash
+rev=$(git ls-remote https://github.com/fitchmultz/pi-codex-goal HEAD | awk '{print $1}')
+nix flake prefetch --json "github:fitchmultz/pi-codex-goal/$rev"
+```
+
+Then temporarily replace `npmDepsHash` with `lib.fakeHash`, build
+`.#pi-codex-goal`, and replace it with the reported hash. The build runs upstream
+TypeScript checks and the full test suite. Finally run:
+
+```bash
+nix fmt
+nix build .#pi-codex-goal .#p
+```
+
+The former continuation-cache patch is superseded by upstream #109. See
+[continuation caching](packages/pi-packages/codex-goal/README.md) before changing
+history or stale-work handling.
+
 ### Built-in MCP support
 
 MCP support is built into Pi. The separate `pi-mcp-adapter` package and
