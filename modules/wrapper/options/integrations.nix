@@ -88,26 +88,6 @@
       };
     };
 
-    camofoxBrowser = {
-      enable = lib.mkOption {
-        type = lib.types.bool;
-        default = false;
-        description = "Whether to load the native Pi Camofox browser tools extension.";
-      };
-
-      url = lib.mkOption {
-        type = lib.types.str;
-        default = "http://localhost:9377";
-        description = "Camofox Browser REST API base URL exported as CAMOFOX_URL.";
-      };
-
-      apiKeyFile = lib.mkOption {
-        type = lib.types.nullOr lib.types.str;
-        default = null;
-        description = "Path to a file containing the Camofox Browser API key, exported as CAMOFOX_API_KEY_FILE when set.";
-      };
-    };
-
     cheapModels = {
       primary = lib.mkOption {
         type = lib.types.nullOr lib.types.str;

@@ -17,14 +17,6 @@
     // lib.optionalAttrs (config.pi.cliproxyapi.enable && config.pi.cliproxyapi.baseUrl != null) {
       CLIPROXYAPI_BASE_URL = config.pi.cliproxyapi.baseUrl;
     }
-    // lib.optionalAttrs config.pi.camofoxBrowser.enable (
-      {
-        CAMOFOX_URL = config.pi.camofoxBrowser.url;
-      }
-      // lib.optionalAttrs (config.pi.camofoxBrowser.apiKeyFile != null) {
-        CAMOFOX_API_KEY_FILE = config.pi.camofoxBrowser.apiKeyFile;
-      }
-    )
     // lib.optionalAttrs (config.pi.cheapModels.primary != null) {
       PI_CHEAP_MODEL = config.pi.cheapModels.primary;
     }

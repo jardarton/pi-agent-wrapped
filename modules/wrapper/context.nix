@@ -149,9 +149,6 @@ let
   generatedExtensions =
     bundledExtensionPaths
     ++ lib.optionals config.pi.gondolin.enable [ gondolinExtensionPath ]
-    ++ lib.optionals config.pi.camofoxBrowser.enable [
-      "${piResources}/share/pi-resources/extensions/camofox-browser.ts"
-    ]
     ++ lib.optionals config.pi.nixOptions.enable [
       "${piResources}/share/pi-resources/extensions/nix-options.ts"
     ]

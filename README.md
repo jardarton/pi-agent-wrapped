@@ -104,16 +104,6 @@ as needed:
         binName = "p-openrouter";
         modules = [ ./pi/openrouter.nix ];
       };
-
-      browser = {
-        binName = "p-browser";
-        modules = [
-          ./pi/browser.nix
-          {
-            pi.camofoxBrowser.apiKeyFile = config.sops.secrets.camofox.path;
-          }
-        ];
-      };
     };
   };
 }
@@ -213,8 +203,8 @@ All are optional; unset settings are omitted so Pi's own defaults apply.
 - `pi.splash.enable` and `pi.splash.*` (see below)
 - opt-in integrations under `pi.fff`, `pi.dynamicWorkflows`, `pi.goal`, `pi.review`,
   `pi.clarify`, `pi.metaOAuth`, `pi.chromeCdp`, `pi.codexConversion`,
-  `pi.mattPocockSkills`, `pi.pstackSkills`, `pi.camofoxBrowser`,
-  `pi.nixOptions`, `pi.betterOpenAI`, `pi.gondolin`, `pi.cheapModels`, `pi.librarian`,
+  `pi.mattPocockSkills`, `pi.pstackSkills`, `pi.nixOptions`,
+  `pi.betterOpenAI`, `pi.gondolin`, `pi.cheapModels`, `pi.librarian`,
   and `pi.cliproxyapi`
 
 When `tree-summary-model` is listed in `pi.bundledExtensions`, its two overrides
@@ -329,42 +319,6 @@ The integration is disabled by default.
 External integrations belong to the consumer configuration. Use `pi.resourcePackages`
 to attach package-provided skills and extensions to selected profiles. The consumer
 owns the package version and any terminal-specific compatibility extensions.
-
-### Camofox scoped snapshots
-
-With `pi.camofoxBrowser.enable = true`, `camofox_snapshot` can return only an
-accessibility subtree instead of spending model context on the whole page:
-
-```json
-{
-  "tabId": "...",
-  "scope": {
-    "role": "region",
-    "name": "More like this",
-    "exact": true
-  },
-  "maxDepth": 4,
-  "compact": true,
-  "roles": ["article", "link"],
-  "includeText": true,
-  "includeUrls": true
-}
-```
-
-`scope` accepts exactly one of `ref` or `role`; role scopes may also specify
-`name`, `exact`, and a zero-based `occurrence`. Ambiguous role/name matches are
-rejected unless `occurrence` is provided. The tool searches paginated source
-snapshots automatically, preserves usable `eN` refs, and refuses to return a
-subtree that Camofox split across a pagination boundary.
-
-With `compact = true`, the tool emits structured items rather than snapshot
-YAML. `roles` filters those items, while `includeText` and `includeUrls` control
-whether descendant text and URL context is included.
-
-CSS selector scopes are intentionally not exposed: Camofox currently returns
-only a whole-page accessibility snapshot, and correlating arbitrary DOM
-selectors with that tree client-side can select the wrong element. Reliable CSS
-scoping requires server-side support in Camofox.
 
 ### Better OpenAI image tool
 
