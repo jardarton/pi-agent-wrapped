@@ -20,6 +20,9 @@
     // lib.optionalAttrs (config.pi.cheapModels.primary != null) {
       PI_CHEAP_MODEL = config.pi.cheapModels.primary;
     }
+    // lib.optionalAttrs (config.pi.explore.thinking != null) {
+      PI_EXPLORE_THINKING = config.pi.explore.thinking;
+    }
     // lib.optionalAttrs (config.pi.cheapModels.fallbacks != [ ]) {
       PI_CHEAP_FALLBACK_MODELS = lib.concatStringsSep "," config.pi.cheapModels.fallbacks;
     };

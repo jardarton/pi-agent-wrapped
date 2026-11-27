@@ -204,13 +204,18 @@ All are optional; unset settings are omitted so Pi's own defaults apply.
 - opt-in integrations under `pi.fff`, `pi.dynamicWorkflows`, `pi.goal`, `pi.review`,
   `pi.clarify`, `pi.metaOAuth`, `pi.chromeCdp`, `pi.codexConversion`,
   `pi.mattPocockSkills`, `pi.pstackSkills`, `pi.nixOptions`,
-  `pi.betterOpenAI`, `pi.gondolin`, `pi.cheapModels`, `pi.librarian`,
+  `pi.betterOpenAI`, `pi.gondolin`, `pi.cheapModels`, `pi.explore`, `pi.librarian`,
   and `pi.cliproxyapi`
 
 When `tree-summary-model` is listed in `pi.bundledExtensions`, its two overrides
 can be controlled independently with `pi.cheapModels.treeSummary.enable` and
 `pi.cheapModels.compaction.enable`. Both default to `true` for compatibility;
 setting one to `false` leaves that operation to Pi's built-in implementation.
+
+When `explore` is listed in `pi.bundledExtensions`, `pi.explore.thinking` sets the
+scout's thinking level (`off` through `max`) for every model it tries. It defaults
+to `null`, which keeps each model at `low` unless the model value carries its own
+`:<level>` suffix.
 
 ### CLIProxyAPI provider
 

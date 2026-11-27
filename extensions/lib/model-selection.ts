@@ -63,6 +63,21 @@ export function cheapModelArgs(primaryEnv?: string, fallbackEnv?: string): strin
 	return cheapModelCandidates(primaryEnv, fallbackEnv).map(normalizeModelArg);
 }
 
+const THINKING_LEVELS = new Set(["off", "minimal", "low", "medium", "high", "xhigh", "max"]);
+
+/**
+ * `--thinking <level>` from a thinking-level env var, or nothing when it is unset.
+ * Pi's `--thinking` overrides any `:<level>` suffix on `--model`.
+ */
+export function thinkingArgs(envName: string): string[] {
+	const raw = process.env[envName]?.trim();
+	if (!raw) return [];
+	if (!THINKING_LEVELS.has(raw)) {
+		throw new Error(`${envName} must be one of ${[...THINKING_LEVELS].join(", ")}; got "${raw}".`);
+	}
+	return ["--thinking", raw];
+}
+
 export async function resolveCheapModel(
 	ctx: ExtensionContext,
 	options?: {

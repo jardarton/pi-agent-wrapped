@@ -402,6 +402,10 @@ Wrapper users can also set shared cheap-model env vars declaratively through:
 - `pi.cheapModels.treeSummary.enable`
 - `pi.cheapModels.compaction.enable`
 
+The explore scout's thinking level is separate: `pi.explore.thinking` exports
+`PI_EXPLORE_THINKING`, which explore passes as `--thinking`. Tree summaries and
+compaction always use `low`.
+
 
 ## Pi package
 

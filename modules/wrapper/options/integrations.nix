@@ -88,6 +88,29 @@
       };
     };
 
+    explore.thinking = lib.mkOption {
+      type = lib.types.nullOr (
+        lib.types.enum [
+          "off"
+          "minimal"
+          "low"
+          "medium"
+          "high"
+          "xhigh"
+          "max"
+        ]
+      );
+      default = null;
+      example = "medium";
+      description = ''
+        Thinking level for the bundled explore scout, exported as `PI_EXPLORE_THINKING`.
+        It is passed to the scout as `--thinking`, so it applies to every explore model
+        candidate, overrides any `:<level>` suffix on them, and is clamped to what each
+        model supports. `null` keeps the per-model default of `low`. It does not affect
+        `/tree` summaries or compaction.
+      '';
+    };
+
     cheapModels = {
       primary = lib.mkOption {
         type = lib.types.nullOr lib.types.str;

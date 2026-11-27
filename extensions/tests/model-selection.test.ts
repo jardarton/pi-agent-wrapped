@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { cheapModelArgs, resolveCheapModel } from "../lib/model-selection.ts";
+import { cheapModelArgs, resolveCheapModel, thinkingArgs } from "../lib/model-selection.ts";
 
 const CHEAP_MODEL_ENV = [
 	"PI_CHEAP_MODEL",
@@ -44,4 +44,30 @@ test("default cheap model is Terra at low reasoning", async () => {
 			reserveTokens: undefined,
 		});
 	});
+});
+
+test("thinking args are empty when the env var is unset or blank", () => {
+	const saved = process.env.PI_TEST_THINKING;
+	try {
+		delete process.env.PI_TEST_THINKING;
+		assert.deepEqual(thinkingArgs("PI_TEST_THINKING"), []);
+		process.env.PI_TEST_THINKING = "  ";
+		assert.deepEqual(thinkingArgs("PI_TEST_THINKING"), []);
+	} finally {
+		if (saved === undefined) delete process.env.PI_TEST_THINKING;
+		else process.env.PI_TEST_THINKING = saved;
+	}
+});
+
+test("thinking args pass a valid level and reject anything else", () => {
+	const saved = process.env.PI_TEST_THINKING;
+	try {
+		process.env.PI_TEST_THINKING = "high";
+		assert.deepEqual(thinkingArgs("PI_TEST_THINKING"), ["--thinking", "high"]);
+		process.env.PI_TEST_THINKING = "extreme";
+		assert.throws(() => thinkingArgs("PI_TEST_THINKING"), /PI_TEST_THINKING must be one of/);
+	} finally {
+		if (saved === undefined) delete process.env.PI_TEST_THINKING;
+		else process.env.PI_TEST_THINKING = saved;
+	}
 });

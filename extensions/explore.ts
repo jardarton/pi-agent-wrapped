@@ -7,7 +7,7 @@ import { homedir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { getPiInvocationParts } from "./lib/launcher";
-import { cheapModelArgs } from "./lib/model-selection";
+import { cheapModelArgs, thinkingArgs } from "./lib/model-selection";
 
 const MODULE_DIR = dirname(fileURLToPath(import.meta.url));
 const DONE_EXTENSION = join(MODULE_DIR, "explore-helper", "done.ts");
@@ -271,9 +271,10 @@ async function startExplore(task: string, ctx: ExtensionContext, pi: ExtensionAP
   const scriptFile = join(dir, `launch-${id}.sh`);
   writeFileSync(taskFile, buildTask(task), "utf8");
 
+  const thinking = thinkingArgs("PI_EXPLORE_THINKING").map((arg) => ` ${shellEscape(arg)}`).join("");
   const pane = createRightSplit(cwd);
   const models = modelArgs().map(shellEscape).join(" ");
-  const piCommand = `PI_EXPLORE_SESSION=${shellEscape(sessionFile)} PI_EXPLORE_AUTO_EXIT=1 ${agentCommand()} --session ${shellEscape(sessionFile)} -e ${shellEscape(DONE_EXTENSION)} --model "$model" --tools ${shellEscape("read,bash,explore_done")} ${shellEscape(`@${taskFile}`)}`;
+  const piCommand = `PI_EXPLORE_SESSION=${shellEscape(sessionFile)} PI_EXPLORE_AUTO_EXIT=1 ${agentCommand()} --session ${shellEscape(sessionFile)} -e ${shellEscape(DONE_EXTENSION)} --model "$model"${thinking} --tools ${shellEscape("read,bash,explore_done")} ${shellEscape(`@${taskFile}`)}`;
   writeFileSync(scriptFile, `#!/bin/bash\ncd ${shellEscape(cwd)} || exit 1\nstatus=1\nfor model in ${models}; do\n  echo "Explore trying model: $model"\n  ${piCommand}\n  status=$?\n  if [ "$status" -eq 0 ]; then\n    break\n  fi\n  echo "Explore model failed: $model (exit $status)"\ndone\necho '__EXPLORE_DONE_'$status'__'\nexit "$status"\n`, { mode: 0o755 });
   sendCommand(pane, `bash ${shellEscape(scriptFile)}`);
 
