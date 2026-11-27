@@ -1,17 +1,17 @@
 diff --git a/packages/coding-agent/src/core/agent-session.ts b/packages/coding-agent/src/core/agent-session.ts
-index 3a9174cf..e6ac031a 100644
+index 3967ae0b1..f8f7e6ba6 100644
 --- a/packages/coding-agent/src/core/agent-session.ts
 +++ b/packages/coding-agent/src/core/agent-session.ts
-@@ -4086,6 +4086,7 @@ export class AgentSession {
+@@ -4202,6 +4202,7 @@ export class AgentSession {
  				const result = (await this._extensionRunner.emit({
  					type: "session_before_tree",
  					preparation,
 +					streamFn: this.agent.streamFunction,
- 					signal: this._branchSummaryAbortController.signal,
+ 					signal: abortController.signal,
  				})) as SessionBeforeTreeResult | undefined;
  
 diff --git a/packages/coding-agent/src/core/extensions/types.ts b/packages/coding-agent/src/core/extensions/types.ts
-index 8bb7fbb5..3ee763ec 100644
+index e17ec8a27..a720f1d04 100644
 --- a/packages/coding-agent/src/core/extensions/types.ts
 +++ b/packages/coding-agent/src/core/extensions/types.ts
 @@ -14,6 +14,7 @@ import type {
@@ -22,7 +22,7 @@ index 8bb7fbb5..3ee763ec 100644
  	ThinkingLevel,
  	ToolExecutionMode,
  } from "@earendil-works/pi-agent-core";
-@@ -853,6 +854,8 @@ export interface TreePreparation {
+@@ -873,6 +874,8 @@ export interface TreePreparation {
  export interface SessionBeforeTreeEvent {
  	type: "session_before_tree";
  	preparation: TreePreparation;
