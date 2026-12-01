@@ -179,8 +179,8 @@ in
         default = pkgs.fetchFromGitHub {
           owner = "mattpocock";
           repo = "skills";
-          rev = "5beb35b040e3de97e54fa9e386d7e42d15c295c2";
-          hash = "sha256-2FKfe3/Fwc4MmwBLa+d/oQW4/gtYIssdWapy2MPd39I=";
+          rev = "fe3b143d813e0d9f0b22531e4e4c5f239745d643";
+          hash = "sha256-iN7Ynrt9tr+unpt0f1/hgc09jt/Ob0TnVFA+NRUkIKY=";
         };
         description = "Pinned Matt Pocock skills source checkout.";
       };
