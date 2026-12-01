@@ -76,7 +76,7 @@ buildNpmPackage {
     mkdir -p $out/lib/node_modules $out/lib/packages $out/bin
 
     cp -R node_modules/. $out/lib/node_modules/
-    rm -f $out/lib/node_modules/@earendil-works/pi-evals $out/lib/node_modules/@earendil-works/p3 $out/lib/node_modules/p2
+    rm -f $out/lib/node_modules/@earendil-works/pi-evals $out/lib/node_modules/@earendil-works/p3 $out/lib/node_modules/@earendil-works/p4 $out/lib/node_modules/p2
     cp -R packages/{agent,ai,chord,coding-agent,codemode,durable,env,mcp,schema,telemetry,tui} $out/lib/packages/
 
     chmod +x $out/lib/node_modules/@earendil-works/pi-coding-agent/dist/cli.js
