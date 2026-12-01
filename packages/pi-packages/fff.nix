@@ -6,6 +6,8 @@
   bun,
   cargo,
   rustc,
+  pkg-config,
+  libgit2,
   stdenv,
   nodejs,
 }:
@@ -74,7 +76,11 @@ buildNpmPackage rec {
     bun
     cargo
     rustc
+    pkg-config
   ];
+
+  # nixpkgs sets LIBGIT2_NO_VENDOR, so libgit2-sys links the system libgit2.
+  buildInputs = [ libgit2 ];
 
   buildPhase = ''
     runHook preBuild
