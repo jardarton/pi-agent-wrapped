@@ -8,13 +8,13 @@
 
 stdenvNoCC.mkDerivation rec {
   pname = "pi-meta-oauth";
-  version = "0.7.3";
+  version = "0.7.8";
 
   src = fetchFromGitHub {
     owner = "BlockedPath";
     repo = "pi-meta-oauth";
-    rev = "3319e2f3b9d9f5441f3dfe121345298952a1ec6b";
-    hash = "sha256-enr10wGC4qNCuqrUvlBGL2xZdWl+OBm2SAeVWuqodBI=";
+    rev = "57a14c02ad237a92008f2d2a7c81ad89d1bbc408";
+    hash = "sha256-4IIMlutlBzv3K/ltrMs750gfS+zJ/E+wXHZC0jk3SUA=";
   };
 
   dontBuild = true;
