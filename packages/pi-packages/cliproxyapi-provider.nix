@@ -6,13 +6,13 @@
 
 stdenvNoCC.mkDerivation {
   pname = "pi-cliproxyapi-provider";
-  version = "1.4.23";
+  version = "1.5.0";
 
   src = fetchFromGitHub {
     owner = "router-for-me";
     repo = "pi-cliproxyapi-provider";
-    rev = "79b56b5a9dcb8b859cbf9392465ad707b88dfd56";
-    hash = "sha256-PsmXW3yCr9zIDGpxsDz3nDfqE8NQPqEZNifbEo9GQCI=";
+    rev = "5a1641be00ffd4e5f154c8fdea844ef90543035f";
+    hash = "sha256-sHrxPlucKIJnmGbnf+nhu8aN+h17PEfnUzD8ThU7gmY=";
   };
 
   # Upstream tests need its npm dev dependencies (vitest, pinned pi packages); the
