@@ -30,7 +30,11 @@ in
           defaultProjectTrust = config.pi.projectTrust;
           enableInstallTelemetry = false;
           packages = config.pi.packages;
-          skills = [ resourceDirs.skills ] ++ resourcePackageResources "skills";
+          skills = [
+            resourceDirs.skills
+          ]
+          ++ resourcePackageResources "skills"
+          ++ map (skill: "${skill}") config.pi.skills;
           prompts = [ resourceDirs.prompts ] ++ resourcePackageResources "prompts";
           themes = [ resourceDirs.themes ] ++ resourcePackageResources "themes";
           extensions = generatedExtensions;

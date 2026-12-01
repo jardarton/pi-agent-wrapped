@@ -134,20 +134,14 @@ inputs.pi-agent-wrapped.wrappers.pi.wrap {
   pi = {
     defaultModel = "anthropic/claude-sonnet-5";
     theme = "dark";
-    localSkills = [ "commit" "github" ];
+    localSkills = [ "session-reader" ];
+    skills = [
+      ./skills/my-skill
+      "${inputs.agent-skills}/skills/commit"
+      "~/work-skills"
+    ];
     bundledExtensions = [ "context" "multi-edit" ];
     fff.enable = true;
-  };
-}
-```
-
-Pinned pstack skills can be selected independently for each profile:
-
-```nix
-{
-  pi.pstackSkills = {
-    enable = true;
-    skills = [ "blast-radius" "how" "tdd" ];
   };
 }
 ```
@@ -197,15 +191,14 @@ All are optional; unset settings are omitted so Pi's own defaults apply.
 - `pi.theme`, `pi.keybindings`, `pi.settings`
 - `pi.projectTrust`: generated as `defaultProjectTrust`
 - `pi.profileName`, `pi.stateRoot`: mutable state isolation
-- `pi.localSkills`, `pi.bundledExtensions`
+- `pi.localSkills`, `pi.skills`, `pi.bundledExtensions`
 - `pi.resourcePackages`, `pi.packages`
 - `pi.appendSystemPrompt`, `pi.overrideSystemPrompt`
 - `pi.splash.enable` and `pi.splash.*` (see below)
 - opt-in integrations under `pi.fff`, `pi.dynamicWorkflows`, `pi.goal`, `pi.review`,
   `pi.clarify`, `pi.metaOAuth`, `pi.chromeCdp`, `pi.codexConversion`,
-  `pi.mattPocockSkills`, `pi.pstackSkills`, `pi.nixOptions`,
-  `pi.betterOpenAI`, `pi.gondolin`, `pi.cheapModels`, `pi.explore`, `pi.librarian`,
-  and `pi.cliproxyapi`
+  `pi.nixOptions`, `pi.betterOpenAI`, `pi.gondolin`, `pi.cheapModels`,
+  `pi.explore`, `pi.librarian`, and `pi.cliproxyapi`
 
 When `tree-summary-model` is listed in `pi.bundledExtensions`, its two overrides
 can be controlled independently with `pi.cheapModels.treeSummary.enable` and

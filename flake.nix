@@ -115,6 +115,43 @@
           extensions = pi-resources;
           launcher = p;
 
+          skills =
+            let
+              pkgs = pkgsFor.${system};
+              skillDrv = pkgs.runCommand "test-skill-drv" { } ''
+                mkdir -p "$out"
+                cat > "$out/SKILL.md" <<'EOF'
+                ---
+                name: test-skill-drv
+                description: Test skill derivation
+                ---
+                EOF
+              '';
+              wrapped = self.wrappers.pi.wrap {
+                inherit pkgs;
+                pi.skills = [
+                  ./skills/session-reader
+                  skillDrv
+                  "~/work-skills"
+                ];
+              };
+            in
+            pkgs.runCommand "check-pi-skills"
+              {
+                nativeBuildInputs = [ pkgs.jq ];
+              }
+              ''
+                settings="${wrapped}/share/pi-wrapped/settings.json"
+                jq -e --arg path "${./skills/session-reader}" \
+                  --arg drv "${skillDrv}" \
+                  --arg runtime "~/work-skills" '
+                  (.skills | index($path)) != null
+                  and (.skills | index($drv)) != null
+                  and (.skills | index($runtime)) != null
+                ' "$settings" > /dev/null
+                touch "$out"
+              '';
+
           # `nix fmt` is only maintainer discipline on its own; this makes the
           # tree format a check. `--no-cache` keeps treefmt from writing to a
           # cache dir inside the sandbox.

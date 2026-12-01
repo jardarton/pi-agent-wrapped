@@ -61,45 +61,6 @@ let
     ) bundledExtensionNames
   );
   gondolinExtensionPath = bundledExtensionPath "gondolin";
-  mattPocockSkillsPackage = pkgs.runCommand "pi-package-mattpocock-skills" { } ''
-    set -euo pipefail
-
-    base="$out/share/pi-packages/mattpocock-skills"
-    mkdir -p "$base"
-
-    ${lib.concatMapStringsSep "\n" (skill: ''
-      src_path="${config.pi.mattPocockSkills.source}/${skill}"
-      dst_path="$base/${skill}"
-      mkdir -p "$(dirname "$dst_path")"
-      cp -R "$src_path" "$dst_path"
-      chmod -R u+w "$dst_path"
-
-      ${lib.optionalString (config.pi.mattPocockSkills.hiddenSkills != [ ]) ''
-        case "${skill}" in
-          ${lib.concatMapStringsSep "\n            " (skill: ''
-            "${skill}")
-              skill_md="$dst_path/SKILL.md"
-              if ! grep -q '^disable-model-invocation:' "$skill_md"; then
-                sed -i '/^description:/a disable-model-invocation: true' "$skill_md"
-              fi
-              ;;
-          '') config.pi.mattPocockSkills.hiddenSkills}
-        esac
-      ''}
-    '') config.pi.mattPocockSkills.skills}
-  '';
-  pstackSkillsPackage = pkgs.runCommand "pi-package-pstack-skills" { } ''
-    set -euo pipefail
-
-    base="$out/share/pi-packages/pstack-skills"
-    mkdir -p "$base"
-
-    ${lib.concatMapStringsSep "\n" (skill: ''
-      src_path="${config.pi.pstackSkills.source}/pstack/skills/${skill}"
-      dst_path="$base/${skill}"
-      cp -R "$src_path" "$dst_path"
-    '') config.pi.pstackSkills.skills}
-  '';
   piResourcePackageType = lib.types.submodule {
     options = {
       package = lib.mkOption {
@@ -153,18 +114,6 @@ let
       "${piResources}/share/pi-resources/extensions/nix-options.ts"
     ]
     ++ resourcePackageResources "extensions";
-  mattPocockResourcePackage = lib.optional config.pi.mattPocockSkills.enable {
-    package = mattPocockSkillsPackage;
-    skills = map (
-      skill: "${mattPocockSkillsPackage}/share/pi-packages/mattpocock-skills/${skill}"
-    ) config.pi.mattPocockSkills.skills;
-  };
-  pstackResourcePackage = lib.optional config.pi.pstackSkills.enable {
-    package = pstackSkillsPackage;
-    skills = map (
-      skill: "${pstackSkillsPackage}/share/pi-packages/pstack-skills/${skill}"
-    ) config.pi.pstackSkills.skills;
-  };
 in
 {
   inherit
@@ -182,14 +131,10 @@ in
     generatedExtensions
     jsonFmtType
     localSkillsDir
-    mattPocockResourcePackage
-    mattPocockSkillsPackage
     metaOAuthPackage
     piPackages
     piResourcePackageType
     piResources
-    pstackResourcePackage
-    pstackSkillsPackage
     resourceDirs
     resourcePackageResources
     reviewPackage

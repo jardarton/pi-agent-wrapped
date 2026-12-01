@@ -2,7 +2,6 @@ context:
 {
   config,
   lib,
-  pkgs,
   ...
 }:
 let
@@ -14,10 +13,8 @@ let
     codexGoalPackage
     dynamicWorkflowsPackage
     fffPackage
-    mattPocockResourcePackage
     metaOAuthPackage
     piResourcePackageType
-    pstackResourcePackage
     reviewPackage
     chromeCdpPackage
     ;
@@ -84,9 +81,7 @@ let
           "${cliproxyapiPackage}/share/pi-packages/cliproxyapi-provider/extensions/index.ts"
         ];
       }
-    ]
-    ++ mattPocockResourcePackage
-    ++ pstackResourcePackage;
+    ];
 in
 {
   options.pi = {
@@ -106,10 +101,32 @@ in
       );
       default = [ ];
       example = [
-        "commit"
-        "github"
+        "librarian"
+        "session-reader"
       ];
       description = "Local bundled skill directories from ./skills to expose to Pi.";
+    };
+
+    skills = lib.mkOption {
+      type = lib.types.listOf (
+        lib.types.oneOf [
+          lib.types.path
+          lib.types.package
+          lib.types.str
+        ]
+      );
+      default = [ ];
+      example = lib.literalExpression ''
+        [
+          ./skills/my-skill
+          "''${inputs.agent-skills}/skills/commit"
+          "~/work-skills"
+        ]
+      '';
+      description = ''
+        Additional skill file or directory paths to expose to Pi via generated
+        `settings.json`. Accepts Nix paths, derivations, and runtime path strings.
+      '';
     };
 
     bundledExtensions = lib.mkOption {
@@ -166,112 +183,6 @@ in
       default = false;
       description = "Whether to expose the packaged pi-codex-conversion extension, which gives GPT models Codex-shaped tools and prompt handling.";
     };
-
-    mattPocockSkills = {
-      enable = lib.mkOption {
-        type = lib.types.bool;
-        default = false;
-        description = "Whether to expose selected Matt Pocock skills from a pinned upstream snapshot. Note: the default skill list is discovered with import-from-derivation.";
-      };
-
-      source = lib.mkOption {
-        type = lib.types.package;
-        default = pkgs.fetchFromGitHub {
-          owner = "mattpocock";
-          repo = "skills";
-          rev = "fe3b143d813e0d9f0b22531e4e4c5f239745d643";
-          hash = "sha256-iN7Ynrt9tr+unpt0f1/hgc09jt/Ob0TnVFA+NRUkIKY=";
-        };
-        description = "Pinned Matt Pocock skills source checkout.";
-      };
-
-      skills = lib.mkOption {
-        type = lib.types.listOf lib.types.str;
-        default =
-          let
-            source = config.pi.mattPocockSkills.source;
-            skillDirsFor =
-              category:
-              let
-                categoryPath = "${source}/skills/${category}";
-                entries = builtins.readDir categoryPath;
-              in
-              lib.mapAttrsToList (name: _: "skills/${category}/${name}") (
-                lib.filterAttrs (
-                  name: type: type == "directory" && builtins.pathExists "${categoryPath}/${name}/SKILL.md"
-                ) entries
-              );
-          in
-          lib.sort builtins.lessThan (
-            lib.concatMap skillDirsFor [
-              "engineering"
-              "in-progress"
-            ]
-          );
-        example = [
-          "skills/engineering/tdd"
-          "skills/engineering/diagnosing-bugs"
-        ];
-        description = "Relative skill directories under the Matt Pocock skills source to expose to Pi.";
-      };
-
-      hiddenSkills = lib.mkOption {
-        type = lib.types.listOf lib.types.str;
-        default = config.pi.mattPocockSkills.skills;
-        example = [ "skills/engineering/diagnosing-bugs" ];
-        description = "Subset of `pi.mattPocockSkills.skills` whose `SKILL.md` frontmatter should be patched with `disable-model-invocation: true`.";
-        apply =
-          hiddenSkills:
-          let
-            extras = lib.subtractLists config.pi.mattPocockSkills.skills hiddenSkills;
-          in
-          if extras == [ ] then
-            hiddenSkills
-          else
-            throw "pi.mattPocockSkills.hiddenSkills must be a subset of pi.mattPocockSkills.skills. Extra entries: ${lib.concatStringsSep ", " extras}";
-      };
-    };
-
-    pstackSkills = {
-      enable = lib.mkOption {
-        type = lib.types.bool;
-        default = false;
-        description = "Whether to expose selected pstack skills from the pinned Cursor plugins snapshot.";
-      };
-
-      source = lib.mkOption {
-        type = lib.types.package;
-        default = pkgs.fetchFromGitHub {
-          owner = "cursor";
-          repo = "plugins";
-          rev = "adf3218ca2f5b9971eedc07a76bef22df7701539";
-          hash = "sha256-mQ6+lYLBYkmdOOsXXGR0wxPcHj35dLdb5sMaR/CvQ58=";
-        };
-        description = "Pinned Cursor plugins source checkout containing the pstack skills.";
-      };
-
-      skills = lib.mkOption {
-        type = lib.types.listOf (
-          lib.types.enum (
-            builtins.attrNames (
-              lib.filterAttrs (
-                name: type:
-                type == "directory"
-                && builtins.pathExists "${config.pi.pstackSkills.source}/pstack/skills/${name}/SKILL.md"
-              ) (builtins.readDir "${config.pi.pstackSkills.source}/pstack/skills")
-            )
-          )
-        );
-        default = [ ];
-        example = [
-          "blast-radius"
-          "how"
-          "tdd"
-        ];
-        description = "Names of pstack skill directories to expose to Pi.";
-      };
-    };
-
   };
 
   config.pi.resourcePackages = lib.mkBefore enabledResourcePackages;
