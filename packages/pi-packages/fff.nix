@@ -32,8 +32,8 @@ buildNpmPackage rec {
   src = fetchFromGitHub {
     owner = "dmtrKovalenko";
     repo = "fff";
-    rev = "7353971198321b5330824c29eb4e49635c072245";
-    hash = "sha256-bm4fCycW4w6q3QsjSmrEIRQQDvQeOfjdpq+BTHBTUaw=";
+    rev = "00999514be020a3b5236131849c85206681cbf72";
+    hash = "sha256-Xqwe63Vrf9AS5vE1j7fvshsCicUmmA7UEr0khenF0XA=";
   };
 
   npmDepsHash = "sha256-losBFW25iAkYaYkmjcob5ACUudyHSQk19cJyv+zqUKY=";
@@ -42,7 +42,7 @@ buildNpmPackage rec {
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit src;
-    hash = "sha256-AUpvTi5VYZtlILTgjawaZZNygCBSeJnwWySwNxHCVE0=";
+    hash = "sha256-btVfMuZn889xZk+s7OykNXjvHycrm8ZZ9TEsbRPYZx0=";
   };
 
   postPatch = ''
