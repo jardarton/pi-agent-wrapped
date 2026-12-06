@@ -81,7 +81,7 @@ package:
 - extension used: `src/index.ts`
 - flake package: `.#pi-codex-goal`
 - wrapper option: `pi.goal.enable` (disabled by default)
-- upstream Pi support floor: 1.5.0
+- upstream Pi support floor: 1.7.0
 
 Update the version, revision, and source hash from upstream:
 

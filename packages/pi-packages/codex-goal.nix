@@ -6,17 +6,17 @@
 
 buildNpmPackage rec {
   pname = "pi-package-codex-goal";
-  version = "0.7.11";
+  version = "0.7.12";
 
   src = fetchFromGitHub {
     owner = "fitchmultz";
     repo = "pi-codex-goal";
-    rev = "c24b9bb6ac6e5589b8503776f4810234ee857890";
-    hash = "sha256-xqP0xTAMnS1ZBg0BYQrRKULECsY6VNwoCjHlpKykfU4=";
+    rev = "e5e4ae5fcddbda2a0800df2145d07cab4e463e6f";
+    hash = "sha256-Q1mNxIdOdMIkBCzwQbAK6QJqlvQOaxW53ypJU1GWA9k=";
   };
 
   # Upstream preserves sent Goal history and cancels stale work at delivery.
-  npmDepsHash = "sha256-MGwdWK5aPaMfoaD5EVI/DyrfkqAJGwcJIodbdTLjNq8=";
+  npmDepsHash = "sha256-CDEff/cNMz+mkyY2cvXnxsnV6RjEtEJAZMO/BoMQbPI=";
   npmDepsFetcherVersion = 2;
 
   buildPhase = ''
